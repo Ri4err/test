@@ -1,0 +1,445 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+}
+
+.fonth1
+{
+    font-size: 30px;             
+    background-color: #ffd146;          
+    padding: 10px 20px;             
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.3); 
+    text-align: center;        
+}
+
+.fonth2
+{
+    padding: 10px 20px; 
+    box-sizing: border-box;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.3); 
+    border-radius: 10px;    
+}
+
+.pic
+{
+    margin-right: 100px;
+    margin-left: 5px;
+    width:380px;
+    height: 320px;
+    float:right;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+     padding: 10px 20px;
+}
+
+.firstpage
+{
+    background-image: url('background.jpg'); 
+    background-repeat: no-repeat;            
+    background-size: cover;                
+    background-position: center;        
+}
+
+.fonth3 {
+    font-size: 30px;             
+    background-color: #ffd146;        
+    padding: 10px 20px;             
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.3); 
+    width: 100%;                             
+    box-sizing: border-box;      
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.fonth3 .button {
+    padding: 10px 20px;
+    background-color: #ff8c00;  /* оранжевая кнопка */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 20px;
+    text-transform: uppercase;
+    margin-left: 70px;
+}
+
+.fonth3 .slogan {
+    font-size: 28px;
+    text-align: right;
+    margin-right: 20px;
+}
+
+.fonth3 .button:hover {
+    transform: scale(1.08);      /* лёгкое увеличение */
+    box-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+}
+
+body {
+    opacity: 0;                      /* сначала невидим */
+    transform: translateY(50px);     /* сдвинут вниз */
+    animation: fadeInUp 1s ease-out forwards; /* применяем анимацию */
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px); /* начало: низ и прозрачный */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);    /* конец: на месте и видимый */
+    }
+}
+
+.secondpage
+{
+    background-color: lightblue;
+}
+
+
+.container 
+{
+    width: 1140px; 
+    margin: 0 auto;
+    margin-top: 20px;
+}
+
+
+.cards {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 30px;
+}
+
+@media (max-width: 768px) {
+    .cards {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+}
+
+.card 
+{
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    width: 320px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.reveal 
+{
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.reveal.active 
+{
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Анимация при наведении */
+.card:hover 
+{
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.15);
+}
+
+.card-img {
+    width: 100%;
+    height: 230px;        /* фиксируем высоту контейнера под картинку */
+    overflow: hidden;     /* обрезаем всё, что вылазит */
+}
+
+.card-img img {
+    width: 100%;
+    height: 100%;         /* растянуть строго под контейнер */
+    object-fit: cover;    /* но сохраняем правильное обрезание */
+    display: block;
+}
+
+.card-text {
+    padding: 25px;
+    text-align: center;
+}
+
+.card-text h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.card-text p {
+    font-size: 16px;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+.card button {
+    margin: 0 auto 25px auto;
+    padding: 10px 25px;
+    background: #1e56ff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.thirdpage
+{
+    background-image: url(back2.jpg);
+}
+
+/* Контейнер всей секции */
+.grid-container {
+    width: 1140px;
+    margin: 0 auto;
+}
+
+/* Grid-контейнер карточек */
+.grid-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 карточки в ряд */
+    gap: 30px;                             /* такие же отступы */
+    margin-top: 40px;
+    align-items: stretch;                  /* высота одинаковая */
+}
+
+/* Карточка */
+.grid-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;                      /* чтобы img не вылазила */
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+/* Картинка карточки */
+.grid-card-img img {
+    width: 100%;
+    height: 230px;        /* фиксированная высота */
+    object-fit: cover;    /* аккуратное обрезание */
+    background: #eee;
+}
+
+/* Текстовая часть карточки */
+.grid-card-text {
+    padding: 25px;
+    text-align: center;
+}
+
+/* Заголовок */
+.grid-card-text h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+/* Описание */
+.grid-card-text p {
+    font-size: 16px;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+.thirdpage {
+    opacity: 0;
+    transform: translateX(-80px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* Когда секция появляется в зоне видимости */
+.thirdpage.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* 📱 Мобильная адаптация */
+@media (max-width: 768px) {
+
+    /* Контейнер — адаптивный */
+    .container,
+    .grid-container {
+        width: 100%;
+        padding: 0 15px;
+        box-sizing: border-box;
+    }
+
+    /* FLEX строки → колонки */
+    .row {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    /* Картинка — центрируем и уменьшаем */
+    .pic {
+        float: none;
+        margin: 20px auto;
+        width: 90%;
+        height: auto;
+    }
+
+    /* Блок с кнопкой и текстом */
+    .fonth3 {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .fonth3 .button {
+        margin-left: 0;
+        width: 80%;
+    }
+
+    .fonth3 .slogan {
+        text-align: center;
+        margin-right: 0;
+    }
+
+    /* FLEX карточки уже переведены в колонку — оставляем */
+
+    /* GRID карточки → одна колонка */
+    .grid-cards {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    /* Уменьшаем размеры текста */
+    .fonth1 {
+        font-size: 22px;
+    }
+
+    .fonth2 {
+        font-size: 18px;
+    }
+
+    .fonth3 {
+        font-size: 22px;
+    }
+}
+
+
+/* Рамка навигации */
+.nav-box {
+    margin: 15px auto 0;
+    padding: 10px 20px;
+    background-color: #ffe58a;          /* светлее, чем основной блок */
+    border-radius: 10px;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    width: fit-content;                 /* рамка по размеру меню */
+}
+
+/* Меню в один ряд по центру */
+.nav-menu {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+}
+
+/* Пункты меню */
+.nav-menu a {
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: none;
+    color: #000;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: background 0.3s, transform 0.2s;
+}
+
+/* Наведение */
+.nav-menu a:hover {
+    background-color: #ff8c00;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+
+/* 🍔 Бургер-иконка */
+.burger {
+    display: none;
+    width: 30px;
+    height: 22px;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    margin: 0 auto;
+}
+
+.burger span {
+    height: 4px;
+    width: 100%;
+    background: #000;
+    border-radius: 4px;
+}
+
+/* 📱 Мобильная версия */
+@media (max-width: 768px) {
+
+    /* показываем бургер */
+    .burger {
+        display: flex;
+    }
+
+    /* скрываем меню */
+    .nav-menu {
+        display: none;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 15px;
+    }
+
+    /* активное меню */
+    .nav-menu.active {
+        display: flex;
+    }
+}
+
+
+.contact {
+    background: lightgray;
+    text-align: center;
+}
+
+.contact-form {
+    max-width: 500px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+}
+
+.contact-form textarea {
+    resize: none;
+    min-height: 120px;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: 2px solid #6c63ff;
+}
